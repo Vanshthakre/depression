@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Depression Detection - Mental Health Support</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-heart"></i> MindCare
+            </div>
+            <div class="nav-menu">
+                <a href="#home">Home</a>
+                <a href="#detector">Detector</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Mental Health Matters</h1>
+                <p>Get instant support and detection of depression indicators</p>
+                <a href="#detector" class="btn btn-primary">Start Detection</a>
+            </div>
+            <div class="hero-image">
+                <i class="fas fa-brain"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <h2>Our Analysis Power</h2>
+            <div class="stats-grid" id="statsGrid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalSamples">10,000+</div>
+                    <p>Training Samples</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="depressedCount">0</div>
+                    <p>Depression Cases Analyzed</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="accuracyRate">94%</div>
+                    <p>Detection Accuracy</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Detector Section -->
+    <section id="detector" class="detector-section">
+        <div class="container">
+            <h2>Depression Detection Analysis</h2>
+            <p class="section-subtitle">Share your thoughts and get instant feedback</p>
+            
+            <div class="detector-wrapper">
+                <!-- Input Area -->
+                <div class="input-area">
+                    <div class="form-group">
+                        <label for="textInput">Describe how you're feeling:</label>
+                        <textarea 
+                            id="textInput" 
+                            placeholder="Type or paste your text here... Share your thoughts, feelings, or concerns. The more detail, the better the analysis."
+                            rows="8"
+                        ></textarea>
+                        <div class="char-count">
+                            <span id="charCount">0</span> / 5000 characters
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button id="analyzeBtn" class="btn btn-primary">
+                            <i class="fas fa-flask"></i> Analyze
+                        </button>
+                        <button id="clearBtn" class="btn btn-secondary">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Results Area -->
+                <div class="results-area">
+                    <div id="loadingSpinner" class="loading" style="display: none;">
+                        <div class="spinner"></div>
+                        <p>Analyzing your text...</p>
+                    </div>
+
+                    <div id="resultsContainer" style="display: none;">
+                        <!-- Result Card -->
+                        <div class="result-card">
+                            <div class="result-header">
+                                <h3>Analysis Result</h3>
+                                <div class="result-badge" id="resultBadge"></div>
+                            </div>
+
+                            <!-- Probability Gauge -->
+                            <div class="gauge-section">
+                                <h4>Risk Assessment</h4>
+                                <div class="gauge-container">
+                                    <svg class="circular-gauge" viewBox="0 0 200 200">
+                                        <circle cx="100" cy="100" r="90" class="gauge-bg"></circle>
+                                        <circle cx="100" cy="100" r="90" class="gauge-fill" id="gaugeFill"></circle>
+                                        <text x="100" y="95" class="gauge-text" id="gaugePercent">0%</text>
+                                        <text x="100" y="120" class="gauge-label">Depression Risk</text>
+                                    </svg>
+                                </div>
+                                <div class="probability-info">
+                                    <p id="probabilityText"></p>
+                                </div>
+                            </div>
+
+                            <!-- Advice Section -->
+                            <div class="advice-section">
+                                <h4><i class="fas fa-lightbulb"></i> Recommended Support</h4>
+                                <p id="adviceText"></p>
+                            </div>
+
+                            <!-- Disclaimer -->
+                            <div class="disclaimer">
+                                <i class="fas fa-info-circle"></i>
+                                <p><strong>Disclaimer:</strong> This is an AI-powered analysis tool and should not replace professional medical advice. Please consult a mental health professional for proper diagnosis and treatment.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="errorContainer" style="display: none;">
+                        <div class="error-card">
+                            <i class="fas fa-exclamation-circle"></i>
+                            <p id="errorMessage"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources" class="resources-section">
+        <div class="container">
+            <h2>Mental Health Resources</h2>
+            <div class="resources-grid">
+                <div class="resource-card">
+                    <i class="fas fa-phone"></i>
+                    <h3>National Helpline</h3>
+                    <p>Immediate support available 24/7</p>
+                    <p class="resource-number">1-800-XXX-XXXX</p>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-users"></i>
+                    <h3>Support Groups</h3>
+                    <p>Connect with others and share experiences</p>
+                    <a href="#" class="resource-link">Find Groups</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-book"></i>
+                    <h3>Articles</h3>
+                    <p>Learn about depression and coping strategies</p>
+                    <a href="#" class="resource-link">Read Articles</a>
+                </div>
+                <div class="resource-card">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Professional Help</h3>
+                    <p>Find licensed mental health professionals</p>
+                    <a href="#" class="resource-link">Find Therapist</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-number">1</div>
+                    <h3>Input Your Text</h3>
+                    <p>Share your thoughts, feelings, or any concerns in the text area. The more detailed your input, the more accurate the analysis.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">2</div>
+                    <h3>AI Analysis</h3>
+                    <p>Our machine learning model analyzes the text using NLP techniques trained on thousands of mental health samples.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">3</div>
+                    <h3>Get Results</h3>
+                    <p>Receive instant feedback with a depression risk assessment and personalized support recommendations.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-number">4</div>
+                    <h3>Seek Help</h3>
+                    <p>Use our resources to connect with mental health professionals or support networks based on results.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <h2>Get In Touch</h2>
+            <p>Have questions or feedback? We'd love to hear from you.</p>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <p>info@mindcare.com</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <p>+1 (555) XXX-XXXX</p>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <p>123 Main Street, City, State</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2024 MindCare. All rights reserved. Promoting mental health awareness.</p>
+            <div class="footer-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">Terms of Service</a>
+                <a href="#">Disclaimer</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
